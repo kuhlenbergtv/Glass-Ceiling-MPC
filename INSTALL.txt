@@ -1,0 +1,27 @@
+Glass Ceiling v1.0.0 - AC3 Technologies
+Universal: Gen 1 (32-bit ARM) and Gen 2 (aarch64), one folder serving both.
+
+TWO INSTALL FORMS - USE EITHER
+
+1. Copy-in folder (Glass-Ceiling-1.0.0-folder.zip)
+   Unzip it. You get exactly one folder:
+     AC3 Technologies - VST - Glass Ceiling
+   Copy that whole folder into your MPC plugin folder (the Synths folder
+   your other AC3 plugins live in), then restart the MPC. Glass Ceiling
+   appears with the insert effects.
+
+2. Installer (Glass-Ceiling-1.0.0-mpc.zip)
+   Unzip and follow the INSTALL.md inside it. The installer picks this
+   device's build by itself. Running it again upgrades in place, keeping
+   your presets in the plugin folder's Presets/. Files you added elsewhere
+   in the plugin folder are not kept. Uninstall keeps Presets/ only.
+
+YOUR PRESETS
+Your presets live in the plugin folder's Presets/. Reinstall and uninstall
+keep them. Nothing outside this plugin's own folder is claimed or deleted.
+
+FIRST LOAD
+Fixed latency is 6.8 ms (300 samples at 44.1 kHz) in every mode and is
+reported to the host. No hardware load is claimed for v1.0.0 yet: first
+Live III and Gen 1 loads, Gen 1 CPU with oversampling, and meter/scope
+repaint feel are still to be settled on device.

@@ -1,0 +1,10 @@
+[package]
+name = "glass-ceiling-engine"
+version = "1.0.0"
+edition = "2021"
+description = "Glass Ceiling by AC3 Technologies — original mastering limiter engine behind the Open MPC engine contract"
+license = "MIT"
+
+[lib]
+name = "glass_ceiling_engine"
+crate-type = ["staticlib", "rlib"]

@@ -1,0 +1,44 @@
+{
+ "preset_names_source": "presets.json",
+ "preset0": "01  CLEAN MASTER",
+ "knob_frames": {
+  "knob_hero_cyan.png": 40,
+  "knob_hero_amber.png": 40,
+  "knob_small_cyan.png": 64
+ },
+ "pages": {
+  "LIMIT": {
+   "fn": 0,
+   "qlinks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "children": 84
+  },
+  "EXPERT": {
+   "fn": 1,
+   "qlinks": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "children": 32
+  }
+ }
+}

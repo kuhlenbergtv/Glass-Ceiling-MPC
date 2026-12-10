@@ -1,0 +1,736 @@
+{
+ "name": "Glass Ceiling",
+ "params": [
+  {
+   "key": "preset",
+   "name": "Preset",
+   "min": 0,
+   "max": 23,
+   "default": 0,
+   "display": "int",
+   "dynamic_display": true,
+   "nudge_pct": 2,
+   "refresh_display": true
+  },
+  {
+   "key": "gain",
+   "name": "Gain",
+   "min": 0,
+   "max": 18,
+   "default": 4.0,
+   "unit": "dB"
+  },
+  {
+   "key": "ceiling",
+   "name": "Ceiling",
+   "min": -12,
+   "max": 0,
+   "default": -1.0,
+   "unit": "dB"
+  },
+  {
+   "key": "method",
+   "name": "Method",
+   "options": [
+    "STEADY",
+    "ADAPTIVE",
+    "FAST"
+   ],
+   "default": 0
+  },
+  {
+   "key": "smoothing",
+   "name": "Smoothing",
+   "min": 0,
+   "max": 5,
+   "default": 1.0,
+   "unit": "ms"
+  },
+  {
+   "key": "transient",
+   "name": "Transient",
+   "min": 5,
+   "max": 500,
+   "default": 50,
+   "unit": "ms"
+  },
+  {
+   "key": "adaptive",
+   "name": "Adaptive",
+   "min": 20,
+   "max": 2000,
+   "default": 250,
+   "unit": "ms"
+  },
+  {
+   "key": "amount",
+   "name": "Amount",
+   "min": 0,
+   "max": 100,
+   "default": 50,
+   "unit": "%"
+  },
+  {
+   "key": "freq_adapt",
+   "name": "Freq Adapt",
+   "min": 0,
+   "max": 1,
+   "default": 1,
+   "step": 1
+  },
+  {
+   "key": "bass_guard",
+   "name": "Bass Guard",
+   "min": 0,
+   "max": 1,
+   "default": 1,
+   "step": 1
+  },
+  {
+   "key": "true_peak",
+   "name": "True Peak",
+   "min": 0,
+   "max": 1,
+   "default": 1,
+   "step": 1
+  },
+  {
+   "key": "gain_match",
+   "name": "Gain Match",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "step": 1
+  },
+  {
+   "key": "delta",
+   "name": "Delta",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "step": 1
+  },
+  {
+   "key": "bypass",
+   "name": "Bypass",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "step": 1
+  },
+  {
+   "key": "link",
+   "name": "Link",
+   "min": 0,
+   "max": 100,
+   "default": 75,
+   "unit": "%"
+  },
+  {
+   "key": "bass_range",
+   "name": "Bass Range",
+   "min": 40,
+   "max": 250,
+   "default": 120,
+   "unit": "Hz"
+  },
+  {
+   "key": "bass_mode",
+   "name": "Bass Mode",
+   "options": [
+    "FAST",
+    "SLOW"
+   ],
+   "default": 1
+  },
+  {
+   "key": "oversample",
+   "name": "Oversample",
+   "min": 0,
+   "max": 1,
+   "default": 1,
+   "step": 1
+  },
+  {
+   "key": "lufs_mode",
+   "name": "LUFS Mode",
+   "options": [
+    "MOM",
+    "SHORT",
+    "INT"
+   ],
+   "default": 1
+  },
+  {
+   "key": "scope",
+   "name": "Scope",
+   "options": [
+    "6 dB",
+    "12 dB",
+    "24 dB"
+   ],
+   "default": 1
+  },
+  {
+   "key": "reset_meters",
+   "name": "Reset Meters",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "step": 1,
+   "momentary": true
+  },
+  {
+   "key": "meter_gr",
+   "name": "GR",
+   "min": 0,
+   "max": 24,
+   "default": 0,
+   "unit": "dB",
+   "live": true
+  },
+  {
+   "key": "meter_lufs",
+   "name": "LUFS",
+   "min": -60,
+   "max": 0,
+   "default": -60,
+   "unit": "LUFS",
+   "live": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "meter_true_peak",
+   "name": "True Peak dB",
+   "min": -60,
+   "max": 3,
+   "default": -60,
+   "unit": "dB",
+   "live": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "meter_peak",
+   "name": "Peak",
+   "min": -60,
+   "max": 3,
+   "default": -60,
+   "unit": "dB",
+   "live": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "meter_loss",
+   "name": "Loss",
+   "min": 0,
+   "max": 12,
+   "default": 0,
+   "unit": "dB",
+   "live": true
+  },
+  {
+   "key": "meter_dist",
+   "name": "Dist",
+   "min": 0,
+   "max": 100,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "meter_adaptive_gr",
+   "name": "Adaptive GR",
+   "min": 0,
+   "max": 24,
+   "default": 0,
+   "unit": "dB",
+   "live": true
+  },
+  {
+   "key": "meter_bass_gr",
+   "name": "Bass GR",
+   "min": 0,
+   "max": 24,
+   "default": 0,
+   "unit": "dB",
+   "live": true
+  },
+  {
+   "key": "scope_00",
+   "name": "Scope 01",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_01",
+   "name": "Scope 02",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_02",
+   "name": "Scope 03",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_03",
+   "name": "Scope 04",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_04",
+   "name": "Scope 05",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_05",
+   "name": "Scope 06",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_06",
+   "name": "Scope 07",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_07",
+   "name": "Scope 08",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_08",
+   "name": "Scope 09",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_09",
+   "name": "Scope 10",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_10",
+   "name": "Scope 11",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_11",
+   "name": "Scope 12",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_12",
+   "name": "Scope 13",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_13",
+   "name": "Scope 14",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_14",
+   "name": "Scope 15",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_15",
+   "name": "Scope 16",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_16",
+   "name": "Scope 17",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_17",
+   "name": "Scope 18",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_18",
+   "name": "Scope 19",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_19",
+   "name": "Scope 20",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_20",
+   "name": "Scope 21",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_21",
+   "name": "Scope 22",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_22",
+   "name": "Scope 23",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_23",
+   "name": "Scope 24",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_24",
+   "name": "Scope 25",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_25",
+   "name": "Scope 26",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_26",
+   "name": "Scope 27",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_27",
+   "name": "Scope 28",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_28",
+   "name": "Scope 29",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_29",
+   "name": "Scope 30",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_30",
+   "name": "Scope 31",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_31",
+   "name": "Scope 32",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_32",
+   "name": "Scope 33",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_33",
+   "name": "Scope 34",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_34",
+   "name": "Scope 35",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_35",
+   "name": "Scope 36",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_36",
+   "name": "Scope 37",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_37",
+   "name": "Scope 38",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_38",
+   "name": "Scope 39",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_39",
+   "name": "Scope 40",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_40",
+   "name": "Scope 41",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_41",
+   "name": "Scope 42",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_42",
+   "name": "Scope 43",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_43",
+   "name": "Scope 44",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_44",
+   "name": "Scope 45",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_45",
+   "name": "Scope 46",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_46",
+   "name": "Scope 47",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  },
+  {
+   "key": "scope_47",
+   "name": "Scope 48",
+   "min": 0,
+   "max": 1,
+   "default": 0,
+   "live": true
+  }
+ ],
+ "sections": [
+  {
+   "label": "Limit",
+   "keys": [
+    "preset",
+    "gain",
+    "ceiling",
+    "method",
+    "smoothing",
+    "transient",
+    "adaptive",
+    "amount",
+    "freq_adapt",
+    "bass_guard",
+    "true_peak",
+    "gain_match",
+    "delta",
+    "bypass"
+   ]
+  },
+  {
+   "label": "Expert",
+   "keys": [
+    "link",
+    "bass_range",
+    "bass_mode",
+    "oversample",
+    "lufs_mode",
+    "scope",
+    "reset_meters"
+   ]
+  },
+  {
+   "label": "Readouts",
+   "keys": [
+    "meter_gr",
+    "meter_lufs",
+    "meter_true_peak",
+    "meter_peak",
+    "meter_loss",
+    "meter_dist",
+    "meter_adaptive_gr",
+    "meter_bass_gr",
+    "scope_00",
+    "scope_01",
+    "scope_02",
+    "scope_03",
+    "scope_04",
+    "scope_05",
+    "scope_06",
+    "scope_07",
+    "scope_08",
+    "scope_09",
+    "scope_10",
+    "scope_11",
+    "scope_12",
+    "scope_13",
+    "scope_14",
+    "scope_15",
+    "scope_16",
+    "scope_17",
+    "scope_18",
+    "scope_19",
+    "scope_20",
+    "scope_21",
+    "scope_22",
+    "scope_23",
+    "scope_24",
+    "scope_25",
+    "scope_26",
+    "scope_27",
+    "scope_28",
+    "scope_29",
+    "scope_30",
+    "scope_31",
+    "scope_32",
+    "scope_33",
+    "scope_34",
+    "scope_35",
+    "scope_36",
+    "scope_37",
+    "scope_38",
+    "scope_39",
+    "scope_40",
+    "scope_41",
+    "scope_42",
+    "scope_43",
+    "scope_44",
+    "scope_45",
+    "scope_46",
+    "scope_47"
+   ]
+  }
+ ]
+}

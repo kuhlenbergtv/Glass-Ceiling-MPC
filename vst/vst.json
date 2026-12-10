@@ -1,0 +1,35 @@
+{
+  "name": "Glass Ceiling",
+  "vendor": "AC3 Technologies",
+  "uid": "AGCe",
+  "version": 1000,
+  "so": "glass_ceiling.so",
+  "effect": true,
+  "custom_skin": true,
+  "params": "params.json",
+  "programs": {
+    "param": "preset"
+  },
+  "targets": [
+    "armv7",
+    "aarch64"
+  ],
+  "defines": {
+    "DISPLAY_REV_NO_UPDATE": 1,
+    "DISPLAY_REV_THREAD": 1,
+    "HAS_DISPLAY_REV": 1
+  },
+  "build": {
+    "root": "..",
+    "sources": [
+      "vst/src/glass_ceiling_engine.c"
+    ],
+    "cflags": [
+      "-Ivst/src"
+    ],
+    "libs": [
+      "vst/native/libglass_ceiling_engine.a",
+      "-lm"
+    ]
+  }
+}

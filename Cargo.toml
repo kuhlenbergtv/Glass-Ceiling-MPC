@@ -1,0 +1,8 @@
+# Glass Ceiling MPC — dependency-free Rust engine + Open MPC VST2 wrapper.
+[workspace]
+resolver = "2"
+members = ["engine"]
+
+[profile.release]
+lto = true
+codegen-units = 1
