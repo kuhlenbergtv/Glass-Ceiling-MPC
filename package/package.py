@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Glass Ceiling v1.0.0 universal packager.
+"""Glass Ceiling v1.0.1 universal packager.
 
 Family route, matching PQ-1A / Ominous (NOT the SDK shape): Rust engine +
 mpc-vst-plugins wrapper, packaged with the family tools/release.py, then
@@ -10,15 +10,15 @@ mpc-vst-plugins wrapper, packaged with the family tools/release.py, then
      /sdcard/vst/Presets merged -- both wrong here).
 
 Produces BOTH install forms + .sha256 sidecars:
-  Glass-Ceiling-1.0.0-mpc.zip     installer (install.sh, SHA256SUMS, ...)
-  Glass-Ceiling-1.0.0-folder.zip  copy-in, single plugin folder at zip root
+  Glass-Ceiling-1.0.1-mpc.zip     installer (install.sh, SHA256SUMS, ...)
+  Glass-Ceiling-1.0.1-folder.zip  copy-in, single plugin folder at zip root
 
 Defaults package this repo (skin/ + vst/build binaries). Does NOT upload,
 release, or send anything.
 """
 import argparse, hashlib, json, os, re, shutil, stat, struct, subprocess, sys, tempfile, zipfile
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 NAME = "Glass Ceiling"
 FOLDER = "AC3 Technologies - VST - Glass Ceiling"
 MPC_VST = os.environ.get("MPC_VST", os.path.expanduser("~/workspace/open-mpc-restored/mpc-vst-plugins"))
@@ -188,6 +188,11 @@ def main():
         # 2. user presets (PQ-1A v1.2.7 correction)
         assert "USER_DATA='Presets'" in s, "install.sh USER_DATA not Presets"
         s = swap(s, OLD_USER_LOOP, NEW_USER_LOOP, "install.sh user-data loop")
+        # 3. paper truth (v1.0.1): only Presets/ survives an upgrade/uninstall;
+        #    the stock header claimed user-added files generally are kept.
+        s = swap(s, "Files the user added inside the folder are kept across upgrades.",
+                 "Only Presets/ (USER_DATA) is kept across upgrades; other files the user added inside the folder are not kept.",
+                 "install.sh header wording")
         open(ip, "w", newline="\n").write(s); os.chmod(ip, 0o755)
         un = open(os.path.join(root, "uninstall.sh")).read()
         assert "USER_DATA='Presets'" in un, "uninstall.sh USER_DATA not Presets"
@@ -202,6 +207,14 @@ def main():
         t = re.sub(r", and moves them there from the old `/sdcard/vst` location if you had installed the plugin that way\.", ".", t)
         t = t.replace("## Install by hand\n", "## Install by hand\n\n(Gen 1 uses the `pluginList-arm` list key below instead of `pluginList-arm-64bit`, and the registered .so must be the arm32 build; the scripted installer handles both.)\n", 1)
         t = t.replace("An older install of this plugin (the previous layout, with the `.so` in `/sdcard/vst`) is replaced, not duplicated.\n", "")
+        # paper truth (v1.0.1): only Presets/ survives (sandbox-proven in the
+        # v1.0.0 audit); the stock text claimed user files generally are kept.
+        t = swap(t, "Running it again upgrades in place, keeping your own files.",
+                 "Running it again upgrades in place, keeping your presets in the plugin folder's `Presets/`. Files you added elsewhere in the plugin folder are not kept.",
+                 "INSTALL.md upgrade wording")
+        t = swap(t, "Files you added yourself are kept.",
+                 "Only `Presets/` is kept; files you added elsewhere in the plugin folder are removed.",
+                 "INSTALL.md uninstall wording")
         assert "Tested on an MPC Live III" not in t and "-mpc-armv7.zip" not in t
         open(md, "w").write(t)
         modes = [f"x\t{os.path.relpath(p, pdir)}" for p in walk(pdir) if os.stat(p).st_mode & stat.S_IXUSR]

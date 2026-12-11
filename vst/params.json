@@ -76,7 +76,8 @@
    "min": 0,
    "max": 1,
    "default": 1,
-   "step": 1
+   "step": 1,
+   "display": "int"
   },
   {
    "key": "bass_guard",
@@ -84,7 +85,8 @@
    "min": 0,
    "max": 1,
    "default": 1,
-   "step": 1
+   "step": 1,
+   "display": "int"
   },
   {
    "key": "true_peak",
@@ -92,7 +94,8 @@
    "min": 0,
    "max": 1,
    "default": 1,
-   "step": 1
+   "step": 1,
+   "display": "int"
   },
   {
    "key": "gain_match",
@@ -100,7 +103,8 @@
    "min": 0,
    "max": 1,
    "default": 0,
-   "step": 1
+   "step": 1,
+   "display": "int"
   },
   {
    "key": "delta",
@@ -108,7 +112,8 @@
    "min": 0,
    "max": 1,
    "default": 0,
-   "step": 1
+   "step": 1,
+   "display": "int"
   },
   {
    "key": "bypass",
@@ -116,7 +121,8 @@
    "min": 0,
    "max": 1,
    "default": 0,
-   "step": 1
+   "step": 1,
+   "display": "int"
   },
   {
    "key": "link",
@@ -149,7 +155,8 @@
    "min": 0,
    "max": 1,
    "default": 1,
-   "step": 1
+   "step": 1,
+   "display": "int"
   },
   {
    "key": "lufs_mode",
@@ -178,6 +185,8 @@
    "max": 1,
    "default": 0,
    "step": 1,
+   "display": "int",
+   "nudge_pct": 2,
    "momentary": true
   },
   {

@@ -56,7 +56,7 @@ oversampling x smoothing 0/1/5 ms x six signal classes at +18 dB into -1 dB);
 integrated; bypass is the delayed dry signal exactly, and with no reduction
 and oversampling off the path is bit-clean; an 808 burst's distortion measures
 4.90% with Bass Guard off and 2.18% on, at the same peak. No hardware load is
-claimed in v1.0.0: first Live III and Gen 1 loads, Gen 1 CPU with
+claimed in v1.0.1: first Live III and Gen 1 loads, Gen 1 CPU with
 oversampling, scope repaint feel and live numeric-text repaint are still to
 be settled on device.
 
@@ -79,7 +79,10 @@ locks.
 Two pages, LIMIT and EXPERT. Every settable control is on a Q-Link exactly
 once (21/21, zero spent on meters or the scope), in reading order; the big
 knob scrolls the preset exactly one step per click. Stepped controls are tap
-radios/toggles; continuous knobs drag vertically.
+radios/toggles; continuous knobs drag vertically. Since v1.0.1 the seven
+toggle Q-Links and Reset Meters answer an encoder turn as well as touch
+(in v1.0.0 a readback-plus-delta encoder could never move them); the sound,
+face and presets are unchanged.
 
 ## Install
 

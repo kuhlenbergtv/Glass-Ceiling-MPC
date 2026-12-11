@@ -10,7 +10,7 @@ def ck(ok,msg):
     print(("PASS " if ok else "FAIL ")+msg)
     if not ok: fails.append(msg)
 def sha(b): return hashlib.sha256(b).hexdigest()
-zf=os.path.join(DIST,"Glass-Ceiling-1.0.0-folder.zip"); zi=os.path.join(DIST,"Glass-Ceiling-1.0.0-mpc.zip")
+zf=os.path.join(DIST,"Glass-Ceiling-1.0.1-folder.zip"); zi=os.path.join(DIST,"Glass-Ceiling-1.0.1-mpc.zip")
 for z in (zf,zi):
     ck(os.path.isfile(z),f"form present {os.path.basename(z)} {os.path.getsize(z)} B sha256 {sha(open(z,'rb').read())}")
     side=open(z+".sha256").read().split()[0]; ck(side==sha(open(z,'rb').read()),f"sidecar matches {os.path.basename(z)}")
@@ -58,11 +58,11 @@ ck(th.size==(270,110),f"thumbnail Plugin Skins/browser_images/soundsmode.png {th
 lic=open(os.path.join(pdir,"LICENSE")).read()
 ck("Glass Ceiling" in lic and "AC3 Technologies" in lic and "MIT" in lic,"licence in package: Glass Ceiling / AC3 Technologies / MIT")
 pj=json.load(open(os.path.join(pdir,"plugin.json"))); mp=json.load(open(os.path.join(pdir,"mpc-plugin.json")))
-ck(pj["version"]=="1.0.0" and pj["uid"]=="0x41474365" and pj["file32"]=="glass_ceiling-arm32.so" and pj["file64"]=="glass_ceiling.so",f"plugin.json 1.0.0 uid AGCe file32/file64 {pj['file32']}/{pj['file64']}")
-ck(mp["version"]=="1.0.0" and mp["arch"]=="universal" and mp["user_data"]==["Presets"],"mpc-plugin.json 1.0.0 universal user_data Presets")
-ck("<version>1.0.0.0</version>" in open(os.path.join(pdir,"version.xml")).read(),"version.xml 1.0.0.0")
+ck(pj["version"]=="1.0.1" and pj["uid"]=="0x41474365" and pj["file32"]=="glass_ceiling-arm32.so" and pj["file64"]=="glass_ceiling.so",f"plugin.json 1.0.1 uid AGCe file32/file64 {pj['file32']}/{pj['file64']}")
+ck(mp["version"]=="1.0.1" and mp["arch"]=="universal" and mp["user_data"]==["Presets"],"mpc-plugin.json 1.0.1 universal user_data Presets")
+ck("<version>1.0.1.0</version>" in open(os.path.join(pdir,"version.xml")).read(),"version.xml 1.0.1.0")
 meta=open(os.path.join(pdir,"plugin-meta.xml")).read()
-ck('version="1.0.0"' in meta and 'uid="41474365"' in meta and 'name="Glass Ceiling"' in meta,"plugin-meta 1.0.0 uid 41474365")
+ck('version="1.0.1"' in meta and 'uid="41474365"' in meta and 'name="Glass Ceiling"' in meta,"plugin-meta 1.0.1 uid 41474365")
 for so,mach in (("glass_ceiling.so",183),("glass_ceiling-arm32.so",40)):
     b=open(os.path.join(pdir,so),'rb').read()
     ck(b[:4]==b"\x7fELF" and int.from_bytes(b[18:20],"little")==mach and b"VSTPluginMain" in b,
